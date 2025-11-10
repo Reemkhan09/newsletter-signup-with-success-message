@@ -1,0 +1,253 @@
+:root{
+  --Red: hsl(4, 100%, 67%);
+  --Blue-700: hsl(235, 18%, 26%);
+  --Blue-800: hsl(234, 29%, 20%);
+  --Grey: hsl(0, 0%,58%);
+  --White: hsl(0, 0%, 100%);
+  --Pink: hsl(325, 86%, 68%);
+}
+
+@font-face {
+  font-family: 'Roboto';
+  src: url('./assets/fonts/Roboto-Bold.ttf') format('truetype');
+  font-weight: bold;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Roboto';
+  src: url('./fonts/Roboto-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+*,
+*::before,
+*::after {
+   margin: 0;
+   padding: 0;
+   box-sizing: border-box;
+}
+
+body{
+  min-height: 100vh;
+   font-family: Roboto;
+   display: grid;
+  place-items: center;
+}
+
+img{
+  width: 100%;
+  display: block;
+}
+
+ul[role='list'],
+ol[role='list'] {
+  list-style: none;
+}
+
+.content{
+  display: grid;
+  gap: 1rem;
+  padding: 2rem;
+  
+}
+
+.content .title{
+  font-size: 1.8rem;
+  
+}
+
+.checkmark-list{
+  display: grid;
+  gap: 1.2rem;
+}
+
+
+.checkmark-list li{
+  list-style: none;
+  display: grid;
+  grid-template-columns: 2rem auto;
+}
+
+.checkmark-list li::before {
+  content: url('./assets/images/icon-list.svg')
+}
+
+.form-group {
+  font-size: 14px;
+  font-weight: bold;
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+.form-group.with-error-field{
+  grid-template-columns: 1fr;
+
+}
+.form-group.with-error-field > input {
+  grid-column: 1/ -1;
+}
+
+.form-group .error{
+  text-align: right;
+  color: var(--Red);
+  font-size: 0.6rem;
+  display: none;
+ 
+}
+
+.form-group input{
+  padding: 1rem;
+  border: 1px solid var(--Grey);
+  border-radius: 5px;
+  font-size: 0.8rem;
+  outline: none;
+}
+
+
+form{
+ isolation: isolate;
+}
+
+.button{
+  padding: 1rem;
+  background-color: var(--Blue-800);
+  margin-top: 1rem;
+  width: 100%;
+  border-radius: 5px;
+  color: var(--White);
+  outline: none;
+  cursor: pointer;
+  font-weight: bold;
+  font: inherit;
+  position: relative;
+  font-size: 12px;
+}
+
+.button:hover,
+.button:focus-visible {
+  background: linear-gradient(-90deg, var(--Red), var(--Pink));
+  outline: none;
+  border: none;
+}
+
+.button:hover::after,
+.button:focus-visible::after {
+  content: '';
+  position: absolute;
+  inset : 0;
+  background: inherit;
+  border-radius: inherit;
+  z-index: -1;
+  translate: 0 1rem;
+  filter: blur(1rem);
+  opacity: .5;
+
+}
+
+.success-msg{
+ 
+  display: grid;
+  gap: 1rem;
+    grid-auto-rows: auto;
+    justify-items: start;
+   padding: 1rem;
+   margin-inline: 1rem;
+}
+
+.hidden{
+  display: none;
+}
+
+.success-img{
+  width: 45px;
+
+}
+.success-msg h1{
+  font-size: 2rem;
+  line-height: 1;
+}
+
+
+.success-msg p{
+    font-size: 0.9rem;
+    width: 95%;
+    line-height: 1.5;
+  }
+
+  .success-msg p span{
+    
+    font-weight: bold;
+  }
+  .success-msg> button{
+    margin-top:5rem;
+  }
+
+
+@media (min-width: 650px) {
+  body{
+    background: var(--Blue-700);
+    
+  }
+  .newsletter-cta {
+    margin-inline: 1rem;
+    display: grid;
+    grid-template-columns: 1fr .75fr;
+    max-width: 850px;
+    border-radius: 1rem;
+    background: var(--White);
+    padding: 2rem;
+    align-items: center;
+  }
+  .newsletter-cta > .content{
+    grid-column: 1;
+    grid-row: 1;
+  }
+   .picture img{
+    border-radius: 0;
+  }
+ .content .title{
+    font-size: 2.5rem;
+  }
+  .content .checkmark-list{
+    gap: 0.5rem;
+  }
+ 
+  .content .checkmark-list li{
+    font-size: 0.9rem;
+  }
+
+  .form-group{
+    margin-top: 0.5rem;
+  }
+
+  .button{
+    font-size: 14px;
+  }
+
+  .success-msg{
+    
+    gap: 1.5rem;
+    max-width: 380px;
+     border-radius: 1rem;
+    padding: 2.5rem;
+    background: var(--White);
+    margin-inline: 1rem;
+  }
+
+  .success-msg h1{
+    font-size: 2.2rem;
+    line-height: 1;
+  }
+
+  .success-msg p{
+    font-size: 0.8rem;
+  }
+
+   .success-msg> button{
+    margin-top:1rem;
+  }
+
+
+}
